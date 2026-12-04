@@ -1,0 +1,43 @@
+# A release for each version tag: the tests, then both packages packed and attached, with the changelog as its notes.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm build
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: node scripts/pack.mjs
+      - name: Notes from the changelog
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          {
+            echo "Basis UI $version: \`@basis-ui/tokens\` and \`@basis-ui/react\`, always at one version. The documentation is at https://noesiadotsite.github.io/basisui/."
+            echo
+            echo "Install the two packed files attached below:"
+            echo
+            echo '```sh'
+            echo "pnpm add ./basis-ui-tokens-$version.tgz ./basis-ui-react-$version.tgz"
+            echo '```'
+            echo
+            awk -v v="## $version" '$0 == v {on = 1; next} on && /^## / {exit} on && /^### Patch Changes/ {exit} on' packages/react/CHANGELOG.md
+          } > notes.md
+      - run: gh release create "$GITHUB_REF_NAME" release/*.tgz --title "Basis UI ${GITHUB_REF_NAME#v}" --notes-file notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

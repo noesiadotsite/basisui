@@ -3,6 +3,13 @@
   "version": "0.1.0",
   "description": "Basis UI foundations: colour, type, space, shape, motion and the squared line ground, as CSS, JSON and TypeScript, with the three faces.",
   "license": "MIT",
+  "homepage": "https://noesiadotsite.github.io/basisui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noesiadotsite/basisui.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": "https://github.com/noesiadotsite/basisui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -37,9 +44,5 @@
     "design-tokens",
     "basis-ui",
     "css-variables"
-  ],
-  "repository": {
-    "type": "git",
-    "directory": "packages/tokens"
-  }
+  ]
 }

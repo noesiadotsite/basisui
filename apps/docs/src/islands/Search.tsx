@@ -1,6 +1,7 @@
 import { Button, Dialog, Field, Kbd, Text, TextInput } from "@basis-ui/react";
 import { Search as SearchSign } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { url } from "../lib/url";
 
 interface Found {
   url: string;
@@ -10,6 +11,7 @@ interface Found {
 
 interface Pagefind {
   init(): Promise<void>;
+  options(options: { baseUrl: string }): Promise<void>;
   search(
     query: string,
   ): Promise<{ results: { data(): Promise<{ url: string; meta: { title?: string }; excerpt: string }> }[] }>;
@@ -18,8 +20,9 @@ interface Pagefind {
 let pagefind: Promise<Pagefind | null> | undefined;
 function loadPagefind() {
   // Pagefind's index is written into the built site; in development there is none.
-  pagefind ??= import(/* @vite-ignore */ `${location.origin}/pagefind/pagefind.js`)
+  pagefind ??= import(/* @vite-ignore */ `${location.origin}${url("/pagefind/pagefind.js")}`)
     .then(async (module: Pagefind) => {
+      await module.options({ baseUrl: url("/") });
       await module.init();
       return module;
     })

@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/url";
 import Example from "../../components/Example.astro";
 import Section from "../../components/Section.astro";
 import Site from "../../layouts/Site.astro";
@@ -14,7 +15,7 @@ import Site from "../../layouts/Site.astro";
   <Section label="Three ways" title="Use it with or without React">
     <ul>
       <li><strong>The class</strong> <code>.basis-ground</code>, in <code>@basis-ui/tokens/ground.css</code> and in the kit's <code>styles.css</code>, on any element.</li>
-      <li><strong>The component</strong> <a href="/components/ground/"><code>&lt;Ground&gt;</code></a>, with <code>pattern="squared" | "plain"</code> and <code>as</code>.</li>
+      <li><strong>The component</strong> <a href={url("/components/ground/")}><code>&lt;Ground&gt;</code></a>, with <code>pattern="squared" | "plain"</code> and <code>as</code>.</li>
       <li><strong>The tokens</strong> <code>--basis-grid-size</code> (24 px), <code>--basis-color-grid</code>, and <code>--basis-grid-offset</code> (0), which lines the squares up with your content.</li>
     </ul>
     <pre tabindex="0"><code>{`<main class="basis-ground" style="--basis-grid-offset: 12px">…</main>`}</code></pre>

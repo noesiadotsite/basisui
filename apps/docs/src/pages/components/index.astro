@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/url";
 import TableWrap from "../../components/TableWrap.astro";
 import Section from "../../components/Section.astro";
 import Site from "../../layouts/Site.astro";
@@ -18,7 +19,7 @@ import { releases } from "../../data/releases";
           {components
             .filter((entry) => entry.group === group)
             .map((entry) => (
-              <a class="site-tile" href={`/components/${entry.slug}/`}>
+              <a class="site-tile" href={url(`/components/${entry.slug}/`)}>
                 <strong>{entry.name}</strong>
                 <span>{entry.summary.split(/(?<=\.)\s/)[0]}</span>
               </a>

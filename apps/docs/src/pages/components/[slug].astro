@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/url";
 import TableWrap from "../../components/TableWrap.astro";
 import { inlineCode } from "../../lib/inline";
 import { Badge } from "@basis-ui/react";
@@ -82,7 +83,7 @@ const after = components[at + 1];
   <nav class="site-pager" aria-label="Components">
     {
       before ? (
-        <a href={`/components/${before.slug}/`} rel="prev">
+        <a href={url(`/components/${before.slug}/`)} rel="prev">
           <span aria-hidden="true">← </span><span class="site-hidden">Previous: </span>{before.name}
         </a>
       ) : (
@@ -91,7 +92,7 @@ const after = components[at + 1];
     }
     {
       after ? (
-        <a href={`/components/${after.slug}/`} rel="next">
+        <a href={url(`/components/${after.slug}/`)} rel="next">
           <span class="site-hidden">Next: </span>{after.name}<span aria-hidden="true"> →</span>
         </a>
       ) : (

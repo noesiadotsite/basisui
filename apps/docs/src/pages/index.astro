@@ -1,4 +1,5 @@
 ---
+import { url } from "../lib/url";
 import Command from "../components/Command.astro";
 import Section from "../components/Section.astro";
 import DemoHost from "../islands/DemoHost.tsx";
@@ -18,8 +19,8 @@ import { components, groups } from "../data/components";
       Created by <a href="https://noesia.site/">Noësia</a>. Influenced by <a href="https://basisfellowship.org/">The Basis Fellowship</a>.
     </p>
     <div class="site-hero-actions">
-      <a class="site-cta" data-main href="/get-started/">Get started</a>
-      <a class="site-cta" href="/principles/">Read the principles</a>
+      <a class="site-cta" data-main href={url("/get-started/")}>Get started</a>
+      <a class="site-cta" href={url("/principles/")}>Read the principles</a>
     </div>
     <Command text="pnpm add @basis-ui/tokens @basis-ui/react" />
   </div>
@@ -29,7 +30,7 @@ import { components, groups } from "../data/components";
     <div class="site-specimen">
       <DemoHost id="intro:Specimen" client:visible />
     </div>
-    <p>The whole form, with its errors, uploads and the confirmation before sending, is the <a href="/patterns/application-form/">application form</a>.</p>
+    <p>The whole form, with its errors, uploads and the confirmation before sending, is the <a href={url("/patterns/application-form/")}>application form</a>.</p>
   </Section>
 
   <Section label="Provenance" title="Where it comes from">
@@ -45,9 +46,9 @@ import { components, groups } from "../data/components";
 
   <Section label="What it is" title="Three parts">
     <ul class="site-character" data-columns="3">
-      <li><strong>The foundations</strong> Colour, type, space, shape, motion and the ground, as CSS custom properties, W3C design tokens and TypeScript. No framework. <a href="/foundations/colour/">Foundations</a></li>
-      <li><strong>The React kit</strong> {components.length} components in plain CSS, in a cascade layer: your own styles always win. <a href="/components/">The catalogue</a></li>
-      <li><strong>This site</strong> Built with the kit, on its own ground. <a href="/principles/">The principles</a></li>
+      <li><strong>The foundations</strong> Colour, type, space, shape, motion and the ground, as CSS custom properties, W3C design tokens and TypeScript. No framework. <a href={url("/foundations/colour/")}>Foundations</a></li>
+      <li><strong>The React kit</strong> {components.length} components in plain CSS, in a cascade layer: your own styles always win. <a href={url("/components/")}>The catalogue</a></li>
+      <li><strong>This site</strong> Built with the kit, on its own ground. <a href={url("/principles/")}>The principles</a></li>
     </ul>
   </Section>
 
@@ -68,7 +69,7 @@ import { components, groups } from "../data/components";
     <div class="site-grid">
       {
         groups.map((group) => (
-          <a class="site-tile" href={`/components/${components.find((entry) => entry.group === group)?.slug}/`}>
+          <a class="site-tile" href={url(`/components/${components.find((entry) => entry.group === group)?.slug}/`)}>
             <strong>{group}</strong>
             <span>
               {components
@@ -80,6 +81,6 @@ import { components, groups } from "../data/components";
         ))
       }
     </div>
-    <p>Each release after this one adds a group, as minors: forms complete in 0.2.0, opening and disclosure in 0.3.0, the frame and navigation in 0.4.0, and on. <a href="/components/">See the release table.</a></p>
+    <p>Each release after this one adds a group, as minors: forms complete in 0.2.0, opening and disclosure in 0.3.0, the frame and navigation in 0.4.0, and on. <a href={url("/components/")}>See the release table.</a></p>
   </Section>
 </Site>

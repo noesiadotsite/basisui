@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/url";
 import Example from "../../components/Example.astro";
 import Section from "../../components/Section.astro";
 import Site from "../../layouts/Site.astro";
@@ -19,7 +20,7 @@ import Site from "../../layouts/Site.astro";
 
   <Section label="Marks" title="Five marks for a line of work">
     <Example id="feedback:Marks" title="Open, right, wrong, carried and unequal" />
-    <p>A mark is 18 px. With a label it is an image with that name; without one it is decoration. The <a href="/components/state-sign/">state signs</a> say the state of a whole piece of work.</p>
+    <p>A mark is 18 px. With a label it is an image with that name; without one it is decoration. The <a href={url("/components/state-sign/")}>state signs</a> say the state of a whole piece of work.</p>
     <Example id="feedback:States" title="Right, wrong and to do" />
   </Section>
 </Site>

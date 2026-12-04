@@ -2,6 +2,8 @@
 
 A design system and React kit drawn on squared paper: off-white paper with its 24 px squares, one blue for what you can do, red only for a mistake, ochre for what is still to do, labels in brackets, square corners and 1 px lines.
 
+Created by [Noësia](https://noesia.site/), influenced by [The Basis Fellowship](https://basisfellowship.org/). The documentation is at [noesiadotsite.github.io/basisui](https://noesiadotsite.github.io/basisui/).
+
 It has three parts:
 
 - **`@basis-ui/tokens`**: the foundations as CSS custom properties, a W3C design-tokens JSON file and TypeScript constants, with the three faces (Inter, Source Serif 4, JetBrains Mono). No framework.
@@ -26,7 +28,7 @@ import { Button, Field, TextInput } from "@basis-ui/react";
 <Button variant="main">Subscribe</Button>
 ```
 
-Until the packages are on npm, each GitHub release carries them as packed files: `pnpm add ./basis-ui-tokens-0.1.0.tgz ./basis-ui-react-0.1.0.tgz`.
+Until the packages are on npm, each [GitHub release](https://github.com/noesiadotsite/basisui/releases) carries them as packed files: `pnpm add ./basis-ui-tokens-0.1.0.tgz ./basis-ui-react-0.1.0.tgz`.
 
 React 18.3 or 19. The current and previous Chrome, Edge, Firefox and Safari, and Safari on iOS 17 and later. Safe to render on the server.
 

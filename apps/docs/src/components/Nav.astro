@@ -1,5 +1,6 @@
 ---
 import { nav } from "../data/nav";
+import { url } from "../lib/url";
 
 const { current } = Astro.props as { current: string };
 ---
@@ -16,7 +17,7 @@ const { current } = Astro.props as { current: string };
         <ul>
           {section.links.map((link) => (
             <li>
-              <a href={link.href} aria-current={current === link.href ? "page" : undefined}>
+              <a href={url(link.href)} aria-current={current === url(link.href) ? "page" : undefined}>
                 {link.label}
               </a>
             </li>

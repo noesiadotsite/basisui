@@ -1,4 +1,5 @@
 ---
+import { url } from "../../lib/url";
 import Section from "../../components/Section.astro";
 import ApplicationForm from "../../islands/ApplicationForm.tsx";
 import Site from "../../layouts/Site.astro";
@@ -16,12 +17,12 @@ import Site from "../../layouts/Site.astro";
 
   <Section label="How it is built" title="Parts">
     <ul>
-      <li>Each section is a <a href="/components/card/">Card</a> holding a <a href="/components/fieldset/">Fieldset</a>, whose legend is a bracketed label.</li>
-      <li>Each answer is a <a href="/components/field/">Field</a> around its control; once a send has been tried, every change checks the answers again, and each <code>error</code> says how to put it right.</li>
-      <li>Subjects are <a href="/components/check-card/">CheckCards</a> in a grid; the way of joining is a <a href="/components/segmented/">Segmented</a> choice.</li>
-      <li>Pages are sent with <a href="/components/file-upload/">FileUpload</a>; the form waits until every file has finished.</li>
-      <li>The application's name is <a href="/components/editable/">edited in place</a>.</li>
-      <li>Sending asks first, in an <a href="/components/dialog/">alert dialog</a>.</li>
+      <li>Each section is a <a href={url("/components/card/")}>Card</a> holding a <a href={url("/components/fieldset/")}>Fieldset</a>, whose legend is a bracketed label.</li>
+      <li>Each answer is a <a href={url("/components/field/")}>Field</a> around its control; once a send has been tried, every change checks the answers again, and each <code>error</code> says how to put it right.</li>
+      <li>Subjects are <a href={url("/components/check-card/")}>CheckCards</a> in a grid; the way of joining is a <a href={url("/components/segmented/")}>Segmented</a> choice.</li>
+      <li>Pages are sent with <a href={url("/components/file-upload/")}>FileUpload</a>; the form waits until every file has finished.</li>
+      <li>The application's name is <a href={url("/components/editable/")}>edited in place</a>.</li>
+      <li>Sending asks first, in an <a href={url("/components/dialog/")}>alert dialog</a>.</li>
     </ul>
     <p>Its code is one file in the repository: <code>apps/docs/src/islands/ApplicationForm.tsx</code>. Copy it and change the words.</p>
   </Section>

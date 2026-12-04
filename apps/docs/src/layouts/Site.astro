@@ -10,6 +10,7 @@ import Nav from "../components/Nav.astro";
 import Search from "../islands/Search.tsx";
 import ThemeSwitch, { ThemeSwitchView } from "../islands/ThemeSwitch.tsx";
 import { version } from "../data/release";
+import { url } from "../lib/url";
 
 interface Props {
   title?: string;
@@ -26,7 +27,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · Basis UI` : "Basis UI"}</title>
     <meta name="description" content={description} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <script is:inline>
       try {
         const kept = localStorage.getItem("basis-theme");
@@ -39,7 +40,7 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
   <body class="basis-ground site">
     <a class="site-skip" href="#main">Skip to the page</a>
     <header class="site-bar">
-      <a class="site-mark" href="/" aria-label="Basis UI, the introduction">
+      <a class="site-mark" href={url("/")} aria-label="Basis UI, the introduction">
         <span aria-hidden="true">[&nbsp;</span>Basis UI<span aria-hidden="true">&nbsp;]</span>
       </a>
       <Badge tone="accent" className="site-version">{version}</Badge>

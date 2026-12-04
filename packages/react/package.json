@@ -1,8 +1,15 @@
 {
   "name": "@basis-ui/react",
   "version": "0.1.0",
-  "description": "Basis UI's React kit: buttons, fields, dialogs, alerts, images and the squared line ground, in the spirit of The Basis.",
+  "description": "Basis UI's React kit: buttons, fields, dialogs, alerts, images and the squared line ground.",
   "license": "MIT",
+  "homepage": "https://noesiadotsite.github.io/basisui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/noesiadotsite/basisui.git",
+    "directory": "packages/react"
+  },
+  "bugs": "https://github.com/noesiadotsite/basisui/issues",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -50,9 +57,5 @@
     "ui-kit",
     "components",
     "basis-ui"
-  ],
-  "repository": {
-    "type": "git",
-    "directory": "packages/react"
-  }
+  ]
 }

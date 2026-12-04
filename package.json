@@ -2,7 +2,7 @@
   "name": "basis-ui-monorepo",
   "private": true,
   "type": "module",
-  "description": "Basis UI: a design system and React kit in the spirit of The Basis. Squared paper, one blue, bracketed labels, square corners.",
+  "description": "Basis UI: a design system and React kit, created by Noësia, influenced by The Basis Fellowship. Squared paper, one blue, bracketed labels, square corners.",
   "license": "MIT",
   "packageManager": "pnpm@11.17.0",
   "engines": {
