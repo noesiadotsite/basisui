@@ -5,7 +5,7 @@ import { Progress } from "../feedback/Progress.js";
 import { cx } from "../internal/cx.js";
 import { SignCheck, SignClose, SignFile, SignUpload } from "../internal/signs.js";
 import { useBasis } from "../provider/BasisProvider.js";
-import { useField } from "./Field.js";
+import { useField, useFieldLabelId } from "./Field.js";
 
 export interface UploadItem {
   id: string;
@@ -89,6 +89,7 @@ export function FileUpload({
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
   const field = useField({});
+  const labelId = useFieldLabelId();
   const browseId = useId();
 
   const take = (list: FileList | null) => {
@@ -134,7 +135,7 @@ export function FileUpload({
             id={browseId}
             className="basis-upload-browse"
             disabled={disabled}
-            aria-labelledby={field.labelId ? `${browseId} ${field.labelId}` : undefined}
+            aria-labelledby={labelId ? `${browseId} ${labelId}` : undefined}
             aria-describedby={field["aria-describedby"]}
             onClick={() => input.current?.click()}
           >

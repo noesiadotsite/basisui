@@ -115,4 +115,30 @@ describe("server rendering (T10)", () => {
     expect(html).toContain("basis-upload-row");
     expect(html).toContain("AL");
   });
+
+  it("puts only element attributes on a control in a Field", () => {
+    const html = renderToString(
+      <>
+        <Field label="Name" help="Help">
+          <TextInput />
+        </Field>
+        <Field label="Note">
+          <TextArea />
+        </Field>
+        <Field label="Way" error="Choose one">
+          <Select>
+            <option value="a">A</option>
+          </Select>
+        </Field>
+        <Field label="Pages">
+          <FileUpload files={[]} onFiles={none} browse="choose">
+            Drop
+          </FileUpload>
+        </Field>
+      </>,
+    );
+    expect(html.toLowerCase()).not.toContain("labelid");
+    expect(html).not.toMatch(/\sinvalid=/);
+    expect(html).toContain('aria-describedby="');
+  });
 });

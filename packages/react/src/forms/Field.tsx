@@ -23,8 +23,6 @@ export function useField(props: {
   const describedBy = [field?.describedBy, props["aria-describedby"]].filter(Boolean).join(" ") || undefined;
   return {
     id: props.id ?? field?.id,
-    /** The label's id, for a control that is named by more than the label (the upload's browse button). */
-    labelId: field?.labelId,
     "aria-describedby": describedBy,
     "aria-invalid": props["aria-invalid"] ?? (invalid || undefined),
     invalid,
@@ -42,6 +40,12 @@ export interface FieldProps extends Omit<HTMLAttributes<HTMLDivElement>, "childr
   controlId?: string;
   /** The control: `TextInput`, `TextArea`, `Select`, or one of yours that calls `useField`. */
   children: ReactNode;
+}
+
+/** The id of the label of the `Field` around, for a control named by more than the label (the upload's browse button).
+ * Kept out of `useField`, whose result is spread onto an element. Internal. */
+export function useFieldLabelId() {
+  return useContext(FieldContext)?.labelId;
 }
 
 /** A label above, the control, then its help and what is wrong. */
