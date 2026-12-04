@@ -1,0 +1,85 @@
+/* Media: Image, Avatar. */
+
+.basis-image {
+  --basis-image-failed-height: 96px;
+  display: block;
+  min-inline-size: 0;
+  margin: 0;
+}
+.basis-image-box {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background-color: var(--basis-color-panel);
+  border-radius: var(--basis-radius);
+}
+.basis-image[data-framed] .basis-image-box {
+  border: 1px solid var(--basis-color-line);
+}
+.basis-image-picture {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+.basis-image[data-ratio] .basis-image-picture {
+  block-size: 100%;
+  object-fit: cover;
+}
+.basis-image[data-fit="contain"] .basis-image-picture {
+  object-fit: contain;
+}
+.basis-image-failed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--basis-space-8);
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: var(--basis-image-failed-height);
+  padding: var(--basis-space-16);
+  font: var(--basis-type-small);
+  text-align: center;
+  color: var(--basis-color-faint);
+}
+.basis-image-caption {
+  margin-block-start: var(--basis-space-8);
+  font: var(--basis-type-small);
+  color: var(--basis-color-quiet);
+}
+
+.basis-avatar {
+  --basis-avatar: 40px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--basis-avatar);
+  block-size: var(--basis-avatar);
+  overflow: hidden;
+  font-family: var(--basis-font-mono);
+  font-size: calc(var(--basis-avatar) * 0.38);
+  font-weight: 500;
+  line-height: 1;
+  vertical-align: middle;
+  color: var(--basis-color-quiet);
+  background-color: var(--basis-color-panel);
+  border: 1px solid var(--basis-color-line);
+  border-radius: 50%;
+  user-select: none;
+}
+.basis-avatar[data-size="24"] {
+  --basis-avatar: 24px;
+}
+.basis-avatar[data-size="32"] {
+  --basis-avatar: 32px;
+}
+.basis-avatar[data-size="56"] {
+  --basis-avatar: 56px;
+}
+.basis-avatar-picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

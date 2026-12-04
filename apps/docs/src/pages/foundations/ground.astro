@@ -1,0 +1,26 @@
+---
+import Example from "../../components/Example.astro";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="The squared ground" description="The squared line ground: paper with 1 px lines every 24 px.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>The squared ground</h1>
+  <p class="site-lede">Off-white paper with 1 px lines every 24 px, both ways. It is the system's most recognisable part, and it costs no image: two linear gradients draw it, sharp at any zoom.</p>
+
+  <Example id="foundation:Squared" title="The ground, with a card in its own plain ground" />
+
+  <Section label="Three ways" title="Use it with or without React">
+    <ul>
+      <li><strong>The class</strong> <code>.basis-ground</code>, in <code>@basis-ui/tokens/ground.css</code> and in the kit's <code>styles.css</code>, on any element.</li>
+      <li><strong>The component</strong> <a href="/components/ground/"><code>&lt;Ground&gt;</code></a>, with <code>pattern="squared" | "plain"</code> and <code>as</code>.</li>
+      <li><strong>The tokens</strong> <code>--basis-grid-size</code> (24 px), <code>--basis-color-grid</code>, and <code>--basis-grid-offset</code> (0), which lines the squares up with your content.</li>
+    </ul>
+    <pre tabindex="0"><code>{`<main class="basis-ground" style="--basis-grid-offset: 12px">…</main>`}</code></pre>
+  </Section>
+
+  <Section label="Where it goes" title="Surfaces, not reading">
+    <p>The ground is for application surfaces and pages: the space a person works in. A reading column, a card, a field and a sheet sit on it in their own plain ground, because the grid is never under reading text. This site shows it: the squares run around the page you are reading, and under every example.</p>
+  </Section>
+</Site>

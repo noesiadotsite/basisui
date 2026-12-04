@@ -1,0 +1,15 @@
+---
+// A section of a page, opened by its bracketed label and its heading.
+interface Props {
+  label: string;
+  title?: string;
+  id?: string;
+}
+const { label, title, id } = Astro.props;
+---
+
+<section class="site-section" id={id}>
+  <p class="site-section-label"><span aria-hidden="true">[&nbsp;</span>{label}<span aria-hidden="true">&nbsp;]</span></p>
+  {title && <h2 class="site-h2">{title}</h2>}
+  <slot />
+</section>

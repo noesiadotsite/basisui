@@ -1,0 +1,222 @@
+/* Feedback: Alert, Progress, Badge, Mark, StateSign. */
+
+.basis-alert {
+  --basis-alert-sign: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--basis-space-12);
+  padding-block: var(--basis-space-12);
+  padding-inline: var(--basis-space-16);
+  font: var(--basis-type-body);
+  color: var(--basis-color-ink);
+  background-color: var(--basis-color-accent-ground);
+  border: 1px solid var(--basis-color-accent-line);
+  border-radius: var(--basis-radius);
+}
+.basis-alert-sign {
+  flex: none;
+  inline-size: var(--basis-alert-sign);
+  block-size: var(--basis-alert-sign);
+  margin-block-start: calc((1.5em - var(--basis-alert-sign)) / 2);
+  color: var(--basis-color-accent);
+}
+.basis-alert[data-tone="fault"] {
+  background-color: var(--basis-color-fault-ground);
+  border-color: var(--basis-color-fault-line);
+}
+.basis-alert[data-tone="fault"] .basis-alert-sign {
+  color: var(--basis-color-fault);
+}
+.basis-alert[data-tone="todo"] {
+  background-color: var(--basis-color-ochre-ground);
+  border-color: var(--basis-color-ochre-line);
+}
+.basis-alert[data-tone="todo"] .basis-alert-sign {
+  color: var(--basis-color-ochre);
+}
+.basis-alert[data-tone="plain"] {
+  background-color: var(--basis-color-panel);
+  border-color: var(--basis-color-line);
+}
+.basis-alert[data-tone="plain"] .basis-alert-sign {
+  color: var(--basis-color-quiet);
+}
+.basis-alert-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--basis-space-4);
+  min-inline-size: 0;
+}
+.basis-alert-title {
+  margin: 0;
+  font: var(--basis-type-body-strong);
+}
+.basis-alert-words > p {
+  margin: 0;
+}
+.basis-alert-action {
+  margin-block-start: var(--basis-space-8);
+}
+.basis-alert-close {
+  flex: none;
+  margin-block: calc(-1 * var(--basis-space-8));
+  margin-inline-end: calc(-1 * var(--basis-space-8));
+}
+
+.basis-progress {
+  --basis-progress-height: 2px;
+  --basis-progress-cycle: 1200ms;
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--basis-progress-height);
+  overflow: hidden;
+  background-color: var(--basis-color-hairline);
+}
+.basis-progress-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: calc(var(--basis-progress, 0) * 100%);
+  background-color: var(--basis-color-accent);
+  transition: inline-size var(--basis-motion-panel) var(--basis-ease);
+}
+.basis-progress[data-state="indeterminate"] .basis-progress-fill {
+  inline-size: 40%;
+  animation: basis-progress-move var(--basis-progress-cycle) var(--basis-ease) infinite;
+}
+@keyframes basis-progress-move {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .basis-progress[data-state="indeterminate"] .basis-progress-fill {
+    inline-size: 100%;
+    background-color: var(--basis-color-accent-line);
+    animation: none;
+  }
+}
+
+.basis-badge {
+  --basis-badge-height: 20px;
+  --basis-badge-pad: 6px;
+  --basis-badge-size: 10.5px;
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--basis-badge-height);
+  padding-inline: var(--basis-badge-pad);
+  font: var(--basis-type-label);
+  font-size: var(--basis-badge-size);
+  line-height: 1;
+  letter-spacing: var(--basis-tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--basis-color-quiet);
+  background-color: var(--basis-color-panel);
+  border: 1px solid var(--basis-color-line);
+  border-radius: var(--basis-radius);
+}
+.basis-badge[data-tone="accent"] {
+  color: var(--basis-color-accent-ink);
+  background-color: var(--basis-color-accent-ground);
+  border-color: var(--basis-color-accent-line);
+}
+.basis-badge[data-tone="fault"] {
+  color: var(--basis-color-fault-ink);
+  background-color: var(--basis-color-fault-ground);
+  border-color: var(--basis-color-fault-line);
+}
+.basis-badge[data-tone="ochre"] {
+  color: var(--basis-color-ochre);
+  background-color: var(--basis-color-ochre-ground);
+  border-color: var(--basis-color-ochre-line);
+}
+
+.basis-mark,
+.basis-state-sign {
+  display: inline-flex;
+  flex: none;
+  vertical-align: middle;
+}
+.basis-mark > svg,
+.basis-state-sign > svg {
+  display: block;
+  overflow: visible;
+}
+.basis-mark-ring {
+  fill: none;
+  stroke: var(--basis-color-line-strong);
+  stroke-width: 1.5;
+}
+.basis-mark-tick {
+  fill: none;
+  stroke: var(--basis-color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.basis-mark[data-kind="carried"] .basis-mark-tick {
+  stroke: var(--basis-color-fault);
+  stroke-width: 1.75;
+}
+.basis-mark-block {
+  fill: var(--basis-color-fault);
+}
+.basis-mark-cross {
+  fill: none;
+  stroke: var(--basis-color-on-fault);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+.basis-mark-dashed {
+  fill: none;
+  stroke: var(--basis-color-fault);
+  stroke-width: 1.25;
+  stroke-dasharray: 2.5 2;
+}
+.basis-mark-edge {
+  fill: none;
+  stroke: var(--basis-color-fault);
+  stroke-width: 1.25;
+}
+.basis-mark-sign {
+  fill: none;
+  stroke: var(--basis-color-fault);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.basis-state-ground {
+  fill: var(--basis-color-accent);
+}
+.basis-state-sign[data-kind="wrong"] .basis-state-ground {
+  fill: var(--basis-color-fault);
+}
+.basis-state-on {
+  fill: none;
+  stroke: var(--basis-color-on-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.basis-state-sign[data-kind="wrong"] .basis-state-on {
+  stroke: var(--basis-color-on-fault);
+}
+.basis-state-ring,
+.basis-state-line {
+  fill: none;
+  stroke: var(--basis-color-ochre);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.basis-state-line {
+  stroke-width: 1.75;
+}
+.basis-state-dot {
+  fill: var(--basis-color-ochre);
+}

@@ -1,0 +1,64 @@
+---
+layout: ../layouts/Prose.astro
+title: Principles
+description: The rules every part of Basis UI keeps, and how its words are written.
+---
+
+# Principles
+
+Basis UI has one look, and these are its rules. The tokens and the types make them hard to break. This page says why they are there.
+
+## The ground
+
+Off-white paper with a 24 px grid on application surfaces, and **no grid under reading text**. A reading column, a card, a field and a sheet sit on the ground in their own plain ground. The squares are drawn at a twentieth of the ink, so they order a page without competing with it.
+
+## Three colours with meaning
+
+- **One blue** for what you can do: actions, labels, right marks and the focus ring. It is the one colour a project may change.
+- **Red only for a mistake** and what follows from it: a wrong line, a field to correct, a deletion.
+- **Ochre for what is asked and not yet done.**
+
+Everything else is ink on paper in three strengths: ink, quiet and faint. Every text colour reaches 4.5:1 on every ground, in both themes, and the tokens' own tests check it.
+
+## Shape
+
+Rectangles with 2 px corners, 1 px lines, and no shadows. A raised sheet is shown by its line and the veil behind it, not by a shadow. A true circle stays a circle: a radio, a ring mark, a photograph of a person.
+
+## Three faces with fixed roles
+
+- **Inter** is the interface speaking.
+- **Source Serif 4** is the author: an author's text, the mathematics and the titles of works.
+- **JetBrains Mono** is labels, numbers and where you are.
+
+## Labels
+
+Mono capitals in brackets: **[ YOUR SHEET ]**. A label opens a section, a card or a group of fields. Its brackets are drawn and not read aloud.
+
+## Buttons
+
+A button carries one icon and one or two words; the full phrase is its tooltip. A view has one blue button, its main action.
+
+## Status is a sign
+
+A status is a sign with a tooltip, never a word such as VERIFIED. Right is a blue tick, wrong a red square, to do an ochre ring.
+
+## Nothing opens by itself
+
+Whatever opens was asked for, and has one way to close: its close sign, or Escape. A touch outside a dialog never closes it, because a stray touch should not lose work.
+
+## How the words are written
+
+The kit shows no words of its own; these are the rules for the words you give it.
+
+- **Say what happens, in the person's terms.** “Send the application”, not “Submit”.
+- **Say what is wrong and how to put it right.** “Write the year in four figures, such as 2024.”, not “Invalid input”.
+- **Short, plain and calm.** No exclamation marks, no blame, no jargon. Talk as a person does: “It doesn't expire.”
+- **Mark what is optional, not what is required.** “New files (optional)”. A field without the mark is required, so it carries no asterisk.
+- **A question makes a good label.** “What's new since last time?” asks more clearly than “Changes”.
+- **Say how long it takes.** “About ten minutes.” A person who knows the cost starts calmly.
+- **Sentence case everywhere.** Labels are set in capitals by CSS; write them as sentences.
+- **A button is a verb**, with at most one more word.
+
+## Accessibility is part of the look
+
+WCAG 2.2 AA is the floor. Every interactive part has a keyboard path, the 2 px blue focus ring and an accessible name. On touch, every target is 44 px. Under reduced motion, nothing moves. A control's boundary is drawn in `line-strong`, at 3:1, because a field you cannot see is not there.

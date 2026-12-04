@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" font-family="Georgia, serif">
+  <title>A squared sheet with a worked equation</title>
+  <defs>
+    <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#1e2850" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="360" fill="#fffefa"/>
+  <rect width="480" height="360" fill="url(#g)"/>
+  <path d="M60 0V360" stroke="#e7c3bf" stroke-width="1.5"/>
+  <g fill="#26305e" font-size="26" font-style="italic">
+    <text x="84" y="88">3x + 5 = 20</text>
+    <text x="84" y="160">3x = 15</text>
+    <text x="84" y="232">x = 5</text>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M380 76l9 9 19-19" stroke="#2340c8"/>
+    <path d="M380 148l9 9 19-19" stroke="#2340c8"/>
+    <path d="M380 220l9 9 19-19" stroke="#2340c8"/>
+  </g>
+  <g fill="#62676f" font-family="Menlo, monospace" font-size="12">
+    <text x="30" y="92" text-anchor="middle">1</text>
+    <text x="30" y="164" text-anchor="middle">2</text>
+    <text x="30" y="236" text-anchor="middle">3</text>
+  </g>
+</svg>

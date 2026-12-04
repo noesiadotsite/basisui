@@ -1,0 +1,15 @@
+---
+import Site from "../layouts/Site.astro";
+
+// The changelog Changesets writes for the kit; the two packages share one version, so one changelog says it all.
+const logs = import.meta.glob("../../../../packages/react/CHANGELOG.md", { eager: true }) as Record<
+  string,
+  { Content: (props: Record<string, never>) => unknown }
+>;
+const log = Object.values(logs)[0];
+---
+
+<Site title="Changelog" description="What changed in each release of Basis UI.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>About<span aria-hidden="true">&nbsp;]</span></p>
+  {log ? <div class="site-changelog"><log.Content /></div> : <><h1>Changelog</h1><p>No release has been versioned yet.</p></>}
+</Site>

@@ -1,0 +1,9 @@
+---
+import Site from "./Site.astro";
+
+const { frontmatter } = Astro.props as { frontmatter: { title: string; description?: string } };
+---
+
+<Site title={frontmatter.title} description={frontmatter.description}>
+  <slot />
+</Site>

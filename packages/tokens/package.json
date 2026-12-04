@@ -1,0 +1,45 @@
+{
+  "name": "@basis-ui/tokens",
+  "version": "0.1.0",
+  "description": "Basis UI foundations: colour, type, space, shape, motion and the squared line ground, as CSS, JSON and TypeScript, with the three faces.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./ground.css": "./dist/ground.css",
+    "./base.css": "./dist/base.css",
+    "./fonts.css": "./dist/fonts.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./fonts/*": "./dist/fonts/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "FONTS.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "basis-ui",
+    "css-variables"
+  ],
+  "repository": {
+    "type": "git",
+    "directory": "packages/tokens"
+  }
+}

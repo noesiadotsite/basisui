@@ -1,0 +1,30 @@
+/* Layout: Card, Divider. */
+
+.basis-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--basis-space-16);
+  min-inline-size: 0;
+  padding: var(--basis-space-24);
+  color: var(--basis-color-ink);
+  background-color: var(--basis-color-panel);
+  border: 1px solid var(--basis-color-line);
+  border-radius: var(--basis-radius);
+}
+.basis-card-label {
+  align-self: flex-start;
+}
+
+.basis-divider {
+  flex: none;
+  inline-size: 100%;
+  block-size: 1px;
+  margin: 0;
+  background-color: var(--basis-color-hairline);
+  border: 0;
+}
+.basis-divider[data-orientation="vertical"] {
+  align-self: stretch;
+  inline-size: 1px;
+  block-size: auto;
+}

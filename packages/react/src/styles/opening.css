@@ -1,0 +1,91 @@
+/* Opening: Dialog, the raised sheet. */
+
+.basis-dialog-veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--basis-layer-veil);
+  background-color: var(--basis-color-veil);
+  animation: basis-fade var(--basis-motion-sheet) var(--basis-ease);
+}
+.basis-dialog {
+  --basis-dialog-width: 520px;
+  position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: var(--basis-layer-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: var(--basis-space-16);
+  inline-size: min(var(--basis-dialog-width), calc(100vw - 2 * var(--basis-space-24)));
+  max-block-size: calc(100dvh - 2 * var(--basis-space-24));
+  overflow: auto;
+  padding: var(--basis-space-24);
+  color: var(--basis-color-ink);
+  background-color: var(--basis-color-panel);
+  border: 1px solid var(--basis-color-ink);
+  border-radius: var(--basis-radius);
+  translate: -50% -50%;
+  animation: basis-dialog-rise var(--basis-motion-sheet) var(--basis-ease);
+}
+.basis-dialog:focus {
+  outline: none;
+}
+@keyframes basis-dialog-rise {
+  from {
+    opacity: 0;
+    translate: -50% calc(-50% + var(--basis-space-8));
+  }
+}
+.basis-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--basis-space-16);
+}
+.basis-dialog-title {
+  margin: 0;
+  font: var(--basis-type-section);
+  letter-spacing: var(--basis-tracking-section);
+}
+.basis-dialog-close {
+  flex: none;
+  margin-block-start: calc(-1 * var(--basis-space-4));
+  margin-inline-end: calc(-1 * var(--basis-space-8));
+}
+.basis-dialog-description {
+  margin: 0;
+  font: var(--basis-type-body);
+  color: var(--basis-color-quiet);
+}
+.basis-dialog-body {
+  min-block-size: 0;
+}
+.basis-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--basis-space-8);
+  margin-block-start: var(--basis-space-8);
+}
+@media (max-width: 767.98px) {
+  .basis-dialog {
+    inset-block: auto 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    max-block-size: 90dvh;
+    padding-block-end: calc(var(--basis-space-24) + env(safe-area-inset-bottom, 0));
+    border-inline: 0;
+    border-block-end: 0;
+    border-radius: 0;
+    translate: none;
+    animation-name: basis-dialog-rise-foot;
+  }
+  .basis-dialog-actions > * {
+    flex: 1 1 auto;
+  }
+}
+@keyframes basis-dialog-rise-foot {
+  from {
+    translate: 0 100%;
+  }
+}

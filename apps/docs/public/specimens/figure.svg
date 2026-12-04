@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 480 380" fill="none" stroke-linejoin="round">
+  <title>A right triangle with a square on each side</title>
+  <rect x="10" width="480" height="380" fill="#fffefa"/>
+  <path d="M180 240L300 240L180 150Z" stroke="#15171c" stroke-width="2"/>
+  <path d="M180 240h120v120h-120z" stroke="#2340c8" stroke-width="1.5" fill="#e9edfb" opacity=".9"/>
+  <path d="M180 150v90h-90v-90z" stroke="#2340c8" stroke-width="1.5" fill="#e9edfb" opacity=".9"/>
+  <path d="M180 150L300 240L390 120L270 30Z" stroke="#2340c8" stroke-width="1.5" fill="#e9edfb" opacity=".9"/>
+  <path d="M180 228h12v12" stroke="#15171c" stroke-width="1.5"/>
+</svg>

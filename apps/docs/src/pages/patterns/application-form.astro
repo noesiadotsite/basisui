@@ -1,0 +1,28 @@
+---
+import Section from "../../components/Section.astro";
+import ApplicationForm from "../../islands/ApplicationForm.tsx";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="Application form" description="A whole application form built from Basis UI 0.1.0, to copy.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Patterns<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Application form</h1>
+  <p class="site-lede">A whole form built from the kit alone: sections with bracketed legends on the squared ground, fields with help and errors, check cards and a segmented choice, a file upload with each file's progress, long answers, a name edited in place, an alert, and a dialog that confirms sending.</p>
+  <p>Press Send with the form empty to see its errors. Nothing leaves this page: the uploads are pretended, and sending only shows its answer.</p>
+
+  <div class="site-specimen pattern-specimen">
+    <ApplicationForm client:load />
+  </div>
+
+  <Section label="How it is built" title="Parts">
+    <ul>
+      <li>Each section is a <a href="/components/card/">Card</a> holding a <a href="/components/fieldset/">Fieldset</a>, whose legend is a bracketed label.</li>
+      <li>Each answer is a <a href="/components/field/">Field</a> around its control; once a send has been tried, every change checks the answers again, and each <code>error</code> says how to put it right.</li>
+      <li>Subjects are <a href="/components/check-card/">CheckCards</a> in a grid; the way of joining is a <a href="/components/segmented/">Segmented</a> choice.</li>
+      <li>Pages are sent with <a href="/components/file-upload/">FileUpload</a>; the form waits until every file has finished.</li>
+      <li>The application's name is <a href="/components/editable/">edited in place</a>.</li>
+      <li>Sending asks first, in an <a href="/components/dialog/">alert dialog</a>.</li>
+    </ul>
+    <p>Its code is one file in the repository: <code>apps/docs/src/islands/ApplicationForm.tsx</code>. Copy it and change the words.</p>
+  </Section>
+</Site>

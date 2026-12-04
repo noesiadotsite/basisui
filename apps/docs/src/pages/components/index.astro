@@ -1,0 +1,48 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+import { components, groups } from "../../data/components";
+import { releases } from "../../data/releases";
+---
+
+<Site title="Catalogue and releases" description="Every Basis UI component, and the order the rest are released in.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Components<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Catalogue and releases</h1>
+  <p class="site-lede">The catalogue is complete against shadcn/ui, Chakra UI and Bits UI, drawn in the Basis character and released one group at a time. 0.1.0 is the working foundation: enough to build a whole application form.</p>
+
+  {
+    groups.map((group) => (
+      <Section label={group}>
+        <div class="site-grid">
+          {components
+            .filter((entry) => entry.group === group)
+            .map((entry) => (
+              <a class="site-tile" href={`/components/${entry.slug}/`}>
+                <strong>{entry.name}</strong>
+                <span>{entry.summary.split(/(?<=\.)\s/)[0]}</span>
+              </a>
+            ))}
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section label="Releases" title="What comes next">
+    <p>Releases continue as minors, one group at a time. Each one passes every test and is released on GitHub with its changelog.</p>
+    <TableWrap label="What comes next">
+      <table class="site-table">
+        <thead><tr><th scope="col">Release</th><th scope="col">Group</th><th scope="col">Components</th></tr></thead>
+        <tbody>
+          {releases.map((release) => (
+            <tr>
+              <th scope="row"><code>{release.version}</code>{"state" in release && <span class="site-required" style="color:var(--basis-color-accent)">this release</span>}</th>
+              <td>{release.group}</td>
+              <td>{release.what}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+  </Section>
+</Site>

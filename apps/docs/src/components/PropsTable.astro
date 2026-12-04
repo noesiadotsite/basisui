@@ -1,0 +1,42 @@
+---
+import props from "../generated/props.json";
+import { inlineCode } from "../lib/inline";
+import TableWrap from "./TableWrap.astro";
+
+interface Prop {
+  name: string;
+  type: string;
+  required: boolean;
+  default?: string;
+  description: string;
+}
+const { name, native } = Astro.props as { name: string; native?: string };
+const rows = ((props as Record<string, Prop[]>)[name] ?? []).slice().sort((a, b) => Number(b.required) - Number(a.required));
+---
+
+<TableWrap label={`${name} props`}>
+  <table class="site-table site-props">
+    <caption>
+      <code>{name}</code>
+    </caption>
+    <thead>
+      <tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">What it does</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <th scope="row">
+              <code>{row.name}</code>
+              {row.required && <span class="site-required">required</span>}
+            </th>
+            <td data-label="Type"><span><code class="site-type">{row.type}</code></span></td>
+            <td data-label="Default"><span>{row.default ? <code>{row.default}</code> : "—"}</span></td>
+            <td data-label="What it does"><span set:html={row.description ? inlineCode(row.description) : "—"} /></td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</TableWrap>
+{native && <p class="site-native">It also takes the native attributes of its root element, {native}, with <code>className</code>, <code>style</code> and a forwarded ref.</p>}

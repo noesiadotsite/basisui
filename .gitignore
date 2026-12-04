@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.cache/
+*.tgz
+!tests/**/fixtures/*.tgz
+test-results/
+playwright-report/
+.DS_Store
+.env
+.env.*
+release/
+tests/site/pictures-new/
+apps/docs/src/generated/

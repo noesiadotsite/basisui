@@ -1,0 +1,25 @@
+{
+  "name": "@basis-ui/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/props.mjs && astro dev --host 127.0.0.1 --port 4400",
+    "build": "node scripts/props.mjs && astro build && pagefind --site dist",
+    "preview": "astro preview --host 127.0.0.1 --port 4401"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/react": "^7.1.9",
+    "@basis-ui/react": "workspace:*",
+    "@basis-ui/tokens": "workspace:*",
+    "astro": "^7.4.14",
+    "lucide-react": "^1.87.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "pagefind": "^1.4.0",
+    "react-docgen-typescript": "^2.4.0",
+    "typescript": "~5.9.3"
+  }
+}

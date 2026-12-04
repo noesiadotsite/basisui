@@ -1,0 +1,28 @@
+---
+import { nav } from "../data/nav";
+
+const { current } = Astro.props as { current: string };
+---
+
+<nav class="site-nav">
+  {
+    nav.map((section) => (
+      <section class="site-nav-section">
+        <h2 class="site-nav-label">
+          <span aria-hidden="true">[&nbsp;</span>
+          {section.label}
+          <span aria-hidden="true">&nbsp;]</span>
+        </h2>
+        <ul>
+          {section.links.map((link) => (
+            <li>
+              <a href={link.href} aria-current={current === link.href ? "page" : undefined}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
+</nav>

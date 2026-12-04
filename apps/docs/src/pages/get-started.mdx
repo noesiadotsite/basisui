@@ -1,0 +1,106 @@
+---
+layout: ../layouts/Prose.astro
+title: Get started
+description: Install Basis UI, import its styles, choose a theme, and render your first component.
+---
+
+# Get started
+
+Two packages, always at the same version:
+
+- **`@basis-ui/tokens`**: the foundations as CSS custom properties, a W3C design-tokens JSON file and TypeScript constants, with the three faces. It needs no framework.
+- **`@basis-ui/react`**: the components. It depends on the tokens and on Radix UI, and needs React 18.3 or 19.
+
+## Install
+
+From npm, once it's published:
+
+```sh
+pnpm add @basis-ui/tokens @basis-ui/react
+```
+
+Until then, download the two files from the GitHub release and install them:
+
+```sh
+pnpm add ./basis-ui-tokens-0.1.0.tgz ./basis-ui-react-0.1.0.tgz
+```
+
+## Import the styles once
+
+At your application's root, before your own styles:
+
+```tsx
+import "@basis-ui/tokens/fonts.css"; // optional: Inter, Source Serif 4 and JetBrains Mono
+import "@basis-ui/tokens/tokens.css"; // the custom properties, light and dark
+import "@basis-ui/tokens/base.css"; // optional: box sizing, the body's type, the focus ring
+import "@basis-ui/react/styles.css"; // the components and the squared ground
+```
+
+`styles.css` sits inside `@layer basis`, and `base.css` inside `@layer basis-base`. A rule of yours outside a layer always wins, with no `!important`.
+
+## Your first component
+
+```tsx
+import { Button, Field, TextInput } from "@basis-ui/react";
+import { Send } from "lucide-react";
+
+export function Subscribe() {
+  return (
+    <form>
+      <Field label="Your email" help="We write only about your account.">
+        <TextInput type="email" autoComplete="email" />
+      </Field>
+      <Button type="submit" variant="main" icon={<Send />}>
+        Subscribe
+      </Button>
+    </form>
+  );
+}
+```
+
+Every component forwards its ref, takes `className` and `style`, and passes the native attributes of its root element through.
+
+## Theme
+
+By default it follows the system's light or dark. To fix one, set `data-basis-theme` on any element. Everything inside it follows.
+
+```html
+<html data-basis-theme="dark">
+```
+
+On touch, every control is 44 px tall. Under reduced motion, nothing moves.
+
+## The squared ground
+
+Put the ground under an application's surfaces, as a component or a class:
+
+```tsx
+import { Ground } from "@basis-ui/react";
+
+<Ground as="main">…</Ground>
+// or, without React: <main class="basis-ground">…</main>
+```
+
+## Words in other languages
+
+The kit shows no words of its own: every visible word is a prop or a child. The few words only a screen reader hears default to English. `BasisProvider` replaces them:
+
+```tsx
+import { BasisProvider } from "@basis-ui/react";
+
+<BasisProvider labels={{ close: "Fechar", remove: (item) => `Remover ${item}` }}>
+  <App />
+</BasisProvider>
+```
+
+## Server rendering and Next.js
+
+Every component renders on the server: none reads `window` while rendering, and every file with hooks or handlers starts with `"use client"`. In the Next.js App Router, import the components from server or client components alike; import the CSS in your root layout.
+
+## Beside Tailwind and others
+
+The kit's classes are `basis-…` and live in a cascade layer, so Tailwind's utilities, CSS modules or plain CSS sit beside it and win when they meet. Undocumented classes are internal: style a component through `className`, `style`, its documented data attributes, and the tokens.
+
+## Icons
+
+The kit bundles no icon set; components take icons as React nodes. These pages use [Lucide](https://lucide.dev), under the ISC licence, and recommend it. The kit draws its own signs only where a component needs one: the close sign, the chevrons, the check, the marks.

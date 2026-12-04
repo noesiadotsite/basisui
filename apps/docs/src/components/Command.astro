@@ -1,0 +1,12 @@
+---
+// A command to paste into a terminal, with its copy button. The site's copy script wires the button.
+const { text } = Astro.props as { text: string };
+---
+
+<div class="site-command">
+  <code>{text}</code>
+  <button type="button" class="site-copy" data-copy={text} aria-label="Copy the command">
+    <svg class="site-copy-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="1"></rect><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"></path></svg>
+    <svg class="site-copied-sign" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+  </button>
+</div>

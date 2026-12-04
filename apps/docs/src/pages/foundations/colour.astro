@@ -1,0 +1,71 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import { color } from "@basis-ui/tokens";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+import { contrast, isHex } from "../../lib/contrast";
+
+const roles = Object.entries(color) as [string, { light: string; dark: string; use: string }][];
+const textRoles = ["ink", "quiet", "faint", "accent", "accent-ink", "fault", "fault-ink", "ochre"];
+const grounds = ["paper", "panel", "sheet"] as const;
+const pairs = color as Record<string, { light: string; dark: string }>;
+const ratio = (fore: string, back: string, theme: "light" | "dark") =>
+  contrast(pairs[fore]?.[theme] ?? "#000000", pairs[back]?.[theme] ?? "#ffffff").toFixed(1);
+---
+
+<Site title="Colour" description="Basis UI's colour roles, light and dark, and every pair's contrast.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Colour</h1>
+  <p class="site-lede">Ink on off-white paper, one blue, red only for a mistake, ochre for what is still to do. Each colour is a role, not a hue: <code>--basis-color-&lt;role&gt;</code>.</p>
+
+  <Section label="The accent" title="The one themeable colour">
+    <p>A project may change the blue. It overrides four properties for each theme: <code>accent</code>, <code>accent-ink</code>, <code>accent-ground</code> and <code>on-accent</code>. The rule an accent must meet: 4.5:1 on paper and on panel, and <code>on-accent</code> 4.5:1 on it. No other colour is a theming point.</p>
+    <pre tabindex="0"><code>{`:root {
+  --basis-color-accent: #0f6b4f;
+  --basis-color-accent-ink: #0b5440;
+  --basis-color-accent-ground: #e3f1ec;
+  --basis-color-on-accent: #ffffff;
+}`}</code></pre>
+  </Section>
+
+  <Section label="Roles" title="Every colour, light and dark">
+    <TableWrap label="Every colour, light and dark">
+      <table class="site-table">
+        <thead><tr><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          {roles.map(([role, value]) => (
+            <tr>
+              <th scope="row"><code>{role}</code></th>
+              <td><span class="site-swatch" style={`background:${value.light}`} /> <code>{value.light}</code></td>
+              <td><span class="site-swatch" style={`background:${value.dark}`} /> <code>{value.dark}</code></td>
+              <td>{value.use}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+  </Section>
+
+  <Section label="Contrast" title="Text on every ground">
+    <p>WCAG 2.2 asks 4.5:1 for text. Every text role reaches it on paper, panel and sheet, in both themes. The tokens' tests compute these figures on every change.</p>
+    <TableWrap label="Text on every ground">
+      <table class="site-table">
+        <thead>
+          <tr><th scope="col">Text</th>{grounds.map((g) => <th scope="col">On {g}, light</th>)}{grounds.map((g) => <th scope="col">On {g}, dark</th>)}</tr>
+        </thead>
+        <tbody>
+          {textRoles.map((role) => (
+            <tr>
+              <th scope="row"><code>{role}</code></th>
+              {grounds.map((g) => <td>{ratio(role, g, "light")}:1</td>)}
+              {grounds.map((g) => <td>{ratio(role, g, "dark")}:1</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+    <p>Lines that show a control is there use <code>line-strong</code>, {ratio("line-strong", "paper", "light")}:1 on paper in light and {ratio("line-strong", "paper", "dark")}:1 in dark, where 3:1 is the requirement. Buttons and cards keep the lighter <code>line</code>, because their words identify them.</p>
+    <p>On the blue: <code>on-accent</code> is {ratio("on-accent", "accent", "light")}:1 in light and {ratio("on-accent", "accent", "dark")}:1 in dark. On red: <code>on-fault</code> is {ratio("on-fault", "fault", "light")}:1 and {ratio("on-fault", "fault", "dark")}:1.</p>
+    {roles.some(([, v]) => !isHex(v.light)) && <p class="site-native">Washes such as <code>grid</code>, <code>hover</code>, <code>veil</code> and <code>selection</code> are translucent, and carry no text of their own.</p>}
+  </Section>
+</Site>

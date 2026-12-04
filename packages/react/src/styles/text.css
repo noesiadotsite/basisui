@@ -1,0 +1,110 @@
+/* Text: Heading, Text, Prose, WorkTitle, Label, Link, Kbd, Code. */
+
+.basis-heading {
+  margin: 0;
+  color: var(--basis-color-ink);
+}
+.basis-heading[data-level="title"] {
+  font: var(--basis-type-title);
+  letter-spacing: var(--basis-tracking-title);
+}
+.basis-heading[data-level="section"] {
+  font: var(--basis-type-section);
+  letter-spacing: var(--basis-tracking-section);
+}
+
+.basis-text {
+  margin: 0;
+  font: var(--basis-type-body);
+  color: var(--basis-color-ink);
+}
+.basis-text[data-variant="strong"] {
+  font: var(--basis-type-body-strong);
+}
+.basis-text[data-variant="small"] {
+  font: var(--basis-type-small);
+}
+.basis-text[data-tone="quiet"] {
+  color: var(--basis-color-quiet);
+}
+.basis-text[data-tone="faint"] {
+  color: var(--basis-color-faint);
+}
+.basis-text[data-tone="accent"] {
+  color: var(--basis-color-accent);
+}
+.basis-text[data-tone="fault"] {
+  color: var(--basis-color-fault);
+}
+.basis-text[data-tone="ochre"] {
+  color: var(--basis-color-ochre);
+}
+
+.basis-prose {
+  font: var(--basis-type-prose);
+  color: var(--basis-color-ink);
+}
+.basis-prose[data-measure="true"] {
+  max-inline-size: var(--basis-layout-measure);
+}
+.basis-prose > * {
+  margin-block: 0 0.8em;
+}
+.basis-prose > :last-child {
+  margin-block-end: 0;
+}
+
+.basis-work-title {
+  margin: 0;
+  font: var(--basis-type-work-title);
+  color: var(--basis-color-ink);
+}
+
+.basis-label {
+  display: inline-block;
+  font: var(--basis-type-label);
+  letter-spacing: var(--basis-tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--basis-color-accent);
+}
+.basis-label[data-tone="quiet"] {
+  color: var(--basis-color-quiet);
+}
+
+.basis-link {
+  color: var(--basis-color-accent-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  border-radius: var(--basis-radius);
+  cursor: pointer;
+}
+.basis-link:hover {
+  text-decoration-thickness: var(--basis-focus-width);
+}
+.basis-link[data-tone="ink"] {
+  color: var(--basis-color-ink);
+}
+
+.basis-kbd {
+  display: inline-block;
+  min-inline-size: 1.6em;
+  padding-inline: var(--basis-space-4);
+  font: var(--basis-type-number);
+  line-height: 1.5;
+  text-align: center;
+  color: var(--basis-color-ink);
+  background: var(--basis-color-panel);
+  border: 1px solid var(--basis-color-line-strong);
+  border-radius: var(--basis-radius);
+}
+
+.basis-code {
+  padding: 0.1em 0.3em;
+  font-family: var(--basis-font-mono);
+  font-size: 0.88em;
+  color: var(--basis-color-ink);
+  background: var(--basis-color-hover);
+  border-radius: var(--basis-radius);
+}

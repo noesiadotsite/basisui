@@ -1,0 +1,53 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import { font, type } from "@basis-ui/tokens";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+
+const roles = Object.entries(type) as [string, { family: string; weight: number; size: number; lineHeight: number; tracking?: string; caps?: boolean; use: string }][];
+const sample: Record<string, string> = {
+  title: "Your sheets",
+  section: "This week",
+  body: "The interface speaks in Inter.",
+  "body-strong": "Send the application",
+  small: "We write only about your application.",
+  control: "One term",
+  prose: "A square on the hypotenuse is equal to the squares on the other two sides.",
+  "work-title": "The Elements, Book I",
+  label: "[ Your sheet ]",
+  where: "Sheets / Algebra",
+  number: "01 02 03 14 15",
+};
+---
+
+<Site title="Type" description="Basis UI's three faces and its eleven type roles.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Type</h1>
+  <p class="site-lede">Three faces with fixed roles. Each role is one <code>font</code> shorthand, <code>--basis-type-&lt;role&gt;</code>, with a tracking token where it needs one.</p>
+
+  <Section label="Faces" title="Who is speaking">
+    <ul>
+      {Object.entries(font).map(([name, value]) => <li><strong style={`font-family:${value.value}`}>{name}</strong>: {value.use}. <code>{value.value}</code></li>)}
+    </ul>
+    <p><code>@basis-ui/tokens/fonts.css</code> loads Inter 4 (400 to 700, upright and italic), Source Serif 4 and JetBrains Mono, under the SIL Open Font License 1.1. Without it, each stack falls back to the system's faces.</p>
+  </Section>
+
+  <Section label="Roles" title="Eleven roles">
+    <TableWrap label="Eleven roles">
+      <table class="site-table">
+        <thead><tr><th scope="col">Role</th><th scope="col">Specimen</th><th scope="col">Setting</th></tr></thead>
+        <tbody>
+          {roles.map(([role, value]) => (
+            <tr>
+              <th scope="row"><code>{role}</code><br /><span class="site-native">{value.use}</span></th>
+              <td>
+                <span style={`font: var(--basis-type-${role}); ${value.tracking ? `letter-spacing:${value.tracking};` : ""} ${value.caps ? "text-transform:uppercase;" : ""}`}>{sample[role]}</span>
+              </td>
+              <td><code>{value.weight} {value.size}px/{value.lineHeight} {value.family}</code>{value.tracking && <><br /><code>{value.tracking}</code></>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+  </Section>
+</Site>

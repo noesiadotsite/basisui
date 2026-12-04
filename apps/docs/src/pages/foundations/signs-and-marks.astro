@@ -1,0 +1,25 @@
+---
+import Example from "../../components/Example.astro";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="Signs and marks" description="Icons in Basis UI, the kit's own signs, and the five marks.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Signs and marks</h1>
+  <p class="site-lede">The kit bundles no icon set. Components take icons as React nodes, and the kit draws its own signs only where a component needs one.</p>
+
+  <Section label="Icons" title="Bring your own">
+    <p>Pass any icon as a React node; a button sets it to 16 px and an icon button to 18 px. These pages use <a href="https://lucide.dev">Lucide</a>, under the ISC licence, whose 1.5 px line matches the kit's signs; we recommend it. A project with its own licensed set passes those.</p>
+  </Section>
+
+  <Section label="Signs" title="The kit's own">
+    <p>The close sign, three chevrons, the check, the minus, More, edit, upload, image, file, and the note, to-do and fault signs of an alert. Each is drawn on a 24 px grid with a 1.5 px line and round ends, and hidden from assistive technology: the control around it carries the words.</p>
+  </Section>
+
+  <Section label="Marks" title="Five marks for a line of work">
+    <Example id="feedback:Marks" title="Open, right, wrong, carried and unequal" />
+    <p>A mark is 18 px. With a label it is an image with that name; without one it is decoration. The <a href="/components/state-sign/">state signs</a> say the state of a whole piece of work.</p>
+    <Example id="feedback:States" title="Right, wrong and to do" />
+  </Section>
+</Site>

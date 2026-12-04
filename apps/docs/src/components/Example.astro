@@ -1,0 +1,24 @@
+---
+import { Code } from "astro:components";
+import DemoHost from "../islands/DemoHost.tsx";
+import { importsOf, sourceOf } from "../lib/demos";
+
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+const imports = importsOf(id);
+const code = `${imports ? `${imports}\n\n` : ""}${sourceOf(id)}`;
+---
+
+<figure class="site-example">
+  <figcaption class="site-example-title">{title}</figcaption>
+  <div class="site-specimen">
+    <DemoHost id={id} client:visible />
+  </div>
+  <details class="site-source">
+    <summary>Code</summary>
+    <Code code={code} lang="tsx" theme="css-variables" />
+  </details>
+</figure>

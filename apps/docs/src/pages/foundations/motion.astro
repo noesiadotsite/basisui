@@ -1,0 +1,31 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import { motion } from "@basis-ui/tokens";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="Motion" description="Basis UI's three durations, its easing, and reduced motion.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Motion</h1>
+  <p class="site-lede">Little moves, and only to show where something came from. Three durations and one easing; under reduced motion, every one of them is 0.</p>
+
+  <Section label="Tokens" title="Durations and easing">
+    <TableWrap label="Durations and easing">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>--basis-motion-card</code></th><td>{motion.card}</td><td>a control changing state; a tooltip appearing</td></tr>
+          <tr><th scope="row"><code>--basis-motion-panel</code></th><td>{motion.panel}</td><td>a panel opening beside; a line of progress</td></tr>
+          <tr><th scope="row"><code>--basis-motion-sheet</code></th><td>{motion.sheet}</td><td>a raised sheet and its veil</td></tr>
+          <tr><th scope="row"><code>--basis-motion-tooltip-delay</code></th><td>{motion["tooltip-delay"]}</td><td>the wait before a tooltip under a mouse</td></tr>
+          <tr><th scope="row"><code>--basis-ease</code></th><td><code>{motion.ease}</code></td><td>every movement</td></tr>
+        </tbody>
+      </table>
+    </TableWrap>
+  </Section>
+
+  <Section label="Reduced motion" title="Nothing moves">
+    <p>Under <code>prefers-reduced-motion: reduce</code> the three durations become 0 ms, so every transition and every opening is instant. The one endless movement, the line of progress whose end is unknown, stands still as a pale full line. A test reads the kit's stylesheets and fails if any transition or animation is timed otherwise.</p>
+  </Section>
+</Site>

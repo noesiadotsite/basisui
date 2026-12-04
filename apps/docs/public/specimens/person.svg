@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <title>Ada Lovelace</title>
+  <rect width="120" height="120" fill="#e9edfb"/>
+  <circle cx="60" cy="48" r="22" fill="#2340c8"/>
+  <path d="M18 120c4-26 22-40 42-40s38 14 42 40z" fill="#2340c8"/>
+</svg>

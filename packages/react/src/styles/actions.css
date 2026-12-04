@@ -1,0 +1,119 @@
+/* Actions: Button, IconButton, Tooltip. */
+
+.basis-button {
+  --basis-button-height: var(--basis-size-control);
+  --basis-button-pad: var(--basis-space-16);
+  --basis-button-icon: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--basis-space-8);
+  block-size: var(--basis-button-height);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--basis-button-pad);
+  font: var(--basis-type-body-strong);
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--basis-color-ink);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--basis-radius);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--basis-motion-card) var(--basis-ease),
+    border-color var(--basis-motion-card) var(--basis-ease),
+    color var(--basis-motion-card) var(--basis-ease);
+}
+.basis-button[data-size="bar"] {
+  --basis-button-height: var(--basis-size-control-bar);
+  --basis-button-pad: var(--basis-space-12);
+  font: var(--basis-type-control);
+}
+@media (pointer: coarse) {
+  .basis-button {
+    --basis-button-pad: 18px;
+  }
+}
+
+.basis-button[data-variant="main"] {
+  color: var(--basis-color-on-accent);
+  background-color: var(--basis-color-accent);
+  border-color: var(--basis-color-accent);
+}
+.basis-button[data-variant="line"] {
+  background-color: var(--basis-color-paper);
+  border-color: var(--basis-color-line);
+}
+.basis-button[data-variant="fault"] {
+  color: var(--basis-color-fault);
+  background-color: var(--basis-color-paper);
+  border-color: var(--basis-color-fault-line);
+}
+.basis-button[aria-pressed="true"] {
+  color: var(--basis-color-accent-ink);
+  background-color: var(--basis-color-accent-ground);
+  border-color: var(--basis-color-accent-line);
+}
+
+@media (hover: hover) {
+  .basis-button:hover:not(:disabled) {
+    background-image: linear-gradient(var(--basis-color-hover), var(--basis-color-hover));
+  }
+  .basis-button[data-variant="line"]:hover:not(:disabled) {
+    border-color: var(--basis-color-line-strong);
+  }
+}
+.basis-button:active:not(:disabled) {
+  background-image: linear-gradient(var(--basis-color-hover), var(--basis-color-hover));
+}
+.basis-button:focus-visible {
+  outline: var(--basis-focus-width) solid var(--basis-color-accent);
+  outline-offset: var(--basis-focus-offset);
+}
+.basis-button:disabled {
+  opacity: var(--basis-disabled-opacity);
+  cursor: not-allowed;
+}
+.basis-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+.basis-button-icon {
+  display: inline-flex;
+  flex: none;
+}
+.basis-button-icon > svg {
+  inline-size: var(--basis-button-icon);
+  block-size: var(--basis-button-icon);
+}
+.basis-button-words {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.basis-icon-button {
+  --basis-button-height: var(--basis-size-sign);
+  --basis-button-icon: 18px;
+  inline-size: var(--basis-button-height);
+  padding-inline: 0;
+}
+.basis-icon-button[data-size="bar"] {
+  --basis-button-height: var(--basis-size-control-bar);
+}
+
+.basis-tooltip {
+  --basis-tooltip-pad-block: 6px;
+  --basis-tooltip-pad-inline: 10px;
+  --basis-tooltip-max: 280px;
+  z-index: var(--basis-layer-tooltip);
+  max-inline-size: var(--basis-tooltip-max);
+  padding: var(--basis-tooltip-pad-block) var(--basis-tooltip-pad-inline);
+  font: var(--basis-type-small);
+  color: var(--basis-color-paper);
+  background: var(--basis-color-ink);
+  border-radius: var(--basis-radius);
+  animation: basis-fade var(--basis-motion-card) var(--basis-ease);
+}

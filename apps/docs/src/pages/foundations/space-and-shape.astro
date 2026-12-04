@@ -1,0 +1,68 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import { breakpoints, layer, layout, shape, size, space } from "@basis-ui/tokens";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+---
+
+<Site title="Space and shape" description="Basis UI's spacing steps, control sizes, shape, layout measures and layers.">
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Foundations<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>Space and shape</h1>
+  <p class="site-lede">Eight spacing steps, five control sizes, one corner and one line.</p>
+
+  <Section label="Space" title="Eight steps">
+    <TableWrap label="Eight steps">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col"></th></tr></thead>
+        <tbody>
+          {space.map((step) => (
+            <tr>
+              <th scope="row"><code>--basis-space-{step}</code></th>
+              <td>{step} px</td>
+              <td><span style={`display:block;inline-size:${step}px;block-size:12px;background:var(--basis-color-accent)`} /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableWrap>
+  </Section>
+
+  <Section label="Size" title="Controls">
+    <p>Under a coarse pointer, <code>control</code>, <code>control-bar</code> and <code>sign</code> all become 44 px.</p>
+    <TableWrap label="Controls">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>{Object.entries(size).map(([name, value]) => <tr><th scope="row"><code>--basis-size-{name}</code></th><td>{value} px</td></tr>)}</tbody>
+      </table>
+    </TableWrap>
+  </Section>
+
+  <Section label="Shape" title="Corners, lines and focus">
+    <TableWrap label="Corners, lines and focus">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>{Object.entries(shape).map(([name, value]) => <tr><th scope="row"><code>--basis-{name}</code></th><td><code>{value}</code></td></tr>)}</tbody>
+      </table>
+    </TableWrap>
+    <p>No shadows. A raised sheet is shown by its 1 px ink line and the veil behind it.</p>
+  </Section>
+
+  <Section label="Layout" title="The frame's measures">
+    <p>The frame changes at {breakpoints.tablet} px (the tablet, with the rail) and at {breakpoints.computer} px (the computer, with the sidebar). Media queries cannot read custom properties, so these two are exported as constants from <code>@basis-ui/tokens</code>.</p>
+    <TableWrap label="The frame's measures">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>{Object.entries(layout).map(([name, value]) => <tr><th scope="row"><code>--basis-layout-{name}</code></th><td>{value} px</td></tr>)}</tbody>
+      </table>
+    </TableWrap>
+  </Section>
+
+  <Section label="Layers" title="Stacking order">
+    <TableWrap label="Stacking order">
+      <table class="site-table">
+        <thead><tr><th scope="col">Token</th><th scope="col">Value</th></tr></thead>
+        <tbody>{Object.entries(layer).map(([name, value]) => <tr><th scope="row"><code>--basis-layer-{name}</code></th><td>{value}</td></tr>)}</tbody>
+      </table>
+    </TableWrap>
+  </Section>
+</Site>

@@ -1,0 +1,102 @@
+---
+import TableWrap from "../../components/TableWrap.astro";
+import { inlineCode } from "../../lib/inline";
+import { Badge } from "@basis-ui/react";
+import Example from "../../components/Example.astro";
+import PropsTable from "../../components/PropsTable.astro";
+import Section from "../../components/Section.astro";
+import Site from "../../layouts/Site.astro";
+import { type ComponentEntry, components } from "../../data/components";
+
+export function getStaticPaths() {
+  return components.map((entry) => ({ params: { slug: entry.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: ComponentEntry };
+const at = components.indexOf(entry);
+const before = components[at - 1];
+const after = components[at + 1];
+---
+
+<Site title={entry.name} description={entry.summary.replace(/`/g, "")}>
+  <p class="site-label"><span aria-hidden="true">[&nbsp;</span>{entry.group}<span aria-hidden="true">&nbsp;]</span></p>
+  <h1>{entry.name}</h1>
+  <p class="site-lede" set:html={inlineCode(entry.summary)} />
+  <div class="site-meta">
+    <span><Badge tone="accent">Since 0.1.0</Badge></span>
+    <code>{`import { ${entry.documents.join(", ")} } from "@basis-ui/react";`}</code>
+  </div>
+
+  {entry.examples.map((example) => <Example id={example.id} title={example.title} />)}
+
+  <Section label="Props" title="What it takes">
+    {entry.documents.map((name, index) => <PropsTable name={name} native={index === 0 ? entry.native : undefined} />)}
+  </Section>
+
+  {
+    entry.keyboard && (
+      <Section label="Keyboard" title="Keys">
+        <TableWrap label="Keys">
+          <table class="site-table">
+            <thead>
+              <tr>
+                <th scope="col">Key</th>
+                <th scope="col">What it does</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entry.keyboard.map(([key, effect]) => (
+                <tr>
+                  <th scope="row">{key}</th>
+                  <td>{effect}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </TableWrap>
+      </Section>
+    )
+  }
+
+  <Section label="Accessibility" title="For everyone">
+    <ul>{entry.accessibility.map((line) => <li set:html={inlineCode(line)} />)}</ul>
+  </Section>
+
+  <Section label="Use" title="Do and avoid">
+    <div class="site-dos">
+      <div>
+        <strong>Do</strong>
+        <ul>{entry.do.map((line) => <li set:html={inlineCode(line)} />)}</ul>
+      </div>
+      <div class="site-avoid">
+        <strong>Avoid</strong>
+        <ul>{entry.avoid.map((line) => <li set:html={inlineCode(line)} />)}</ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section label="Code" title="Its file">
+    <p><code>{entry.file}</code></p>
+  </Section>
+
+  <nav class="site-pager" aria-label="Components">
+    {
+      before ? (
+        <a href={`/components/${before.slug}/`} rel="prev">
+          <span aria-hidden="true">← </span><span class="site-hidden">Previous: </span>{before.name}
+        </a>
+      ) : (
+        <span />
+      )
+    }
+    {
+      after ? (
+        <a href={`/components/${after.slug}/`} rel="next">
+          <span class="site-hidden">Next: </span>{after.name}<span aria-hidden="true"> →</span>
+        </a>
+      ) : (
+        <span />
+      )
+    }
+  </nav>
+</Site>

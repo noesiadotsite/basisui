@@ -1,0 +1,7 @@
+---
+// A table that may scroll sideways on a phone. A scrolling region must take focus so the keyboard can scroll it
+// (WCAG 2.1.1), and a focusable region needs a name.
+const { label } = Astro.props as { label: string };
+---
+
+<div class="site-table-wrap" tabindex="0" role="region" aria-label={label}><slot /></div>

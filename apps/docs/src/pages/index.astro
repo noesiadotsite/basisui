@@ -1,0 +1,85 @@
+---
+import Command from "../components/Command.astro";
+import Section from "../components/Section.astro";
+import DemoHost from "../islands/DemoHost.tsx";
+import Site from "../layouts/Site.astro";
+import { components, groups } from "../data/components";
+---
+
+<Site description="Basis UI: a design system and React kit on squared paper. Created by Noësia, influenced by The Basis Fellowship.">
+  <div class="site-hero">
+    <p class="site-label"><span aria-hidden="true">[&nbsp;</span>Basis UI<span aria-hidden="true">&nbsp;]</span></p>
+    <h1>The fewest parts that span an interface.</h1>
+    <p class="site-lede">
+      A design system and React kit on squared paper. Ink for what you read, one blue for what you can do, red only for
+      a mistake. It works in any React project.
+    </p>
+    <p class="site-credit">
+      Created by <a href="https://noesia.site/">Noësia</a>. Influenced by <a href="https://basisfellowship.org/">The Basis Fellowship</a>.
+    </p>
+    <div class="site-hero-actions">
+      <a class="site-cta" data-main href="/get-started/">Get started</a>
+      <a class="site-cta" href="/principles/">Read the principles</a>
+    </div>
+    <Command text="pnpm add @basis-ui/tokens @basis-ui/react" />
+  </div>
+
+  <Section label="Built live from the kit" title="A part of an application form">
+    <p>This is the kit, live on the page. A card, a field, check cards, a choice, an alert, one blue action.</p>
+    <div class="site-specimen">
+      <DemoHost id="intro:Specimen" client:visible />
+    </div>
+    <p>The whole form, with its errors, uploads and the confirmation before sending, is the <a href="/patterns/application-form/">application form</a>.</p>
+  </Section>
+
+  <Section label="Provenance" title="Where it comes from">
+    <p>
+      Noësia is a place for mathematical thought: work is written, read and checked there. It needed paper that holds a
+      line of working, marks that say right or wrong, and one colour for what you can do.
+    </p>
+    <p>
+      The Basis Fellowship's site had the look: squared paper, mono labels in brackets, one blue. A basis is the fewest
+      independent vectors that span a space. Basis UI is that look as a system, for any React project.
+    </p>
+  </Section>
+
+  <Section label="What it is" title="Three parts">
+    <ul class="site-character" data-columns="3">
+      <li><strong>The foundations</strong> Colour, type, space, shape, motion and the ground, as CSS custom properties, W3C design tokens and TypeScript. No framework. <a href="/foundations/colour/">Foundations</a></li>
+      <li><strong>The React kit</strong> {components.length} components in plain CSS, in a cascade layer: your own styles always win. <a href="/components/">The catalogue</a></li>
+      <li><strong>This site</strong> Built with the kit, on its own ground. <a href="/principles/">The principles</a></li>
+    </ul>
+  </Section>
+
+  <Section label="Its character" title="Rules every part keeps">
+    <ul class="site-character">
+      <li><strong>The ground</strong> Off-white paper with a 24 px grid on application surfaces, and no grid under reading text.</li>
+      <li><strong>Three colours with meaning</strong> One blue for actions, labels and right marks; red only for a mistake; ochre for what is asked and not yet done.</li>
+      <li><strong>Shape</strong> Rectangles with 2 px corners, 1 px lines, no shadows. A true circle stays a circle.</li>
+      <li><strong>Three faces</strong> Inter is the interface speaking; Source Serif 4 is the author; JetBrains Mono is labels, numbers and where you are.</li>
+      <li><strong>Labels</strong> Mono capitals in brackets: [ YOUR SHEET ].</li>
+      <li><strong>Buttons</strong> One icon and one or two words; the full phrase is the tooltip.</li>
+      <li><strong>Status</strong> A sign with a tooltip, never a word such as VERIFIED.</li>
+      <li><strong>Opening</strong> Nothing opens by itself, and whatever opens has one way to close.</li>
+    </ul>
+  </Section>
+
+  <Section label="The catalogue" title="What 0.1.0 holds">
+    <div class="site-grid">
+      {
+        groups.map((group) => (
+          <a class="site-tile" href={`/components/${components.find((entry) => entry.group === group)?.slug}/`}>
+            <strong>{group}</strong>
+            <span>
+              {components
+                .filter((entry) => entry.group === group)
+                .map((entry) => entry.name)
+                .join(", ")}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <p>Each release after this one adds a group, as minors: forms complete in 0.2.0, opening and disclosure in 0.3.0, the frame and navigation in 0.4.0, and on. <a href="/components/">See the release table.</a></p>
+  </Section>
+</Site>

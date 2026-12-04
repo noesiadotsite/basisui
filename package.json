@@ -1,0 +1,61 @@
+{
+  "name": "basis-ui-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "Basis UI: a design system and React kit in the spirit of The Basis. Squared paper, one blue, bracketed labels, square corners.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter './packages/*' run build",
+    "build:docs": "pnpm --filter @basis-ui/docs run build",
+    "dev:docs": "pnpm --filter @basis-ui/docs run dev",
+    "test": "pnpm -r --filter './packages/*' run test",
+    "typecheck": "pnpm -r --filter './packages/*' run typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "size": "size-limit",
+    "check:consumers": "node tests/consumer/run.mjs",
+    "check:site": "node tests/site/run.mjs",
+    "verify": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm size && pnpm build:docs && pnpm check:site && pnpm check:consumers",
+    "changeset": "changeset",
+    "release:version": "changeset version",
+    "release:pack": "node scripts/pack.mjs"
+  },
+  "size-limit": [
+    {
+      "name": "tokens.css + ground.css",
+      "path": [
+        "packages/tokens/dist/tokens.css",
+        "packages/tokens/dist/ground.css"
+      ],
+      "limit": "4 KB",
+      "rolldown": false,
+      "gzip": true
+    },
+    {
+      "name": "@basis-ui/react (all components, without React and Radix)",
+      "path": "packages/react/dist/index.js",
+      "import": "*",
+      "ignore": [
+        "react",
+        "react-dom",
+        "radix-ui",
+        "react/jsx-runtime"
+      ],
+      "limit": "35 KB",
+      "gzip": true
+    }
+  ],
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.10",
+    "@changesets/cli": "^3.1.0",
+    "@size-limit/preset-small-lib": "^14.3.0",
+    "playwright": "1.62.1",
+    "size-limit": "^14.3.0",
+    "typescript": "~5.9.3"
+  }
+}

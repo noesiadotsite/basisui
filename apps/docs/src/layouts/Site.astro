@@ -1,0 +1,103 @@
+---
+import "../styles/layers.css";
+import "@basis-ui/tokens/fonts.css";
+import "@basis-ui/tokens/tokens.css";
+import "@basis-ui/tokens/base.css";
+import "@basis-ui/react/styles.css";
+import "../styles/site.css";
+import { Badge } from "@basis-ui/react";
+import Nav from "../components/Nav.astro";
+import Search from "../islands/Search.tsx";
+import ThemeSwitch, { ThemeSwitchView } from "../islands/ThemeSwitch.tsx";
+import { version } from "../data/release";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = "Basis UI: a design system and React kit on squared paper. Created by Noësia." } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · Basis UI` : "Basis UI"}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      try {
+        const kept = localStorage.getItem("basis-theme");
+        const root = document.documentElement;
+        root.dataset.siteTheme = kept === "light" || kept === "dark" ? kept : "system";
+        if (kept === "light" || kept === "dark") root.dataset.basisTheme = kept;
+      } catch {}
+    </script>
+  </head>
+  <body class="basis-ground site">
+    <a class="site-skip" href="#main">Skip to the page</a>
+    <header class="site-bar">
+      <a class="site-mark" href="/" aria-label="Basis UI, the introduction">
+        <span aria-hidden="true">[&nbsp;</span>Basis UI<span aria-hidden="true">&nbsp;]</span>
+      </a>
+      <Badge tone="accent" className="site-version">{version}</Badge>
+      <span class="site-bar-space"></span>
+      <Search client:idle />
+      {/* Drawn from the first paint in the kept choice, so it never shows System first and jumps. */}
+      <ThemeSwitch client:only="react">
+        <Fragment slot="fallback">
+          {(["system", "light", "dark"] as const).map((choice) => (
+            <span class="site-theme-static" data-for={choice}><ThemeSwitchView value={choice} onChoose={() => {}} /></span>
+          ))}
+        </Fragment>
+      </ThemeSwitch>
+    </header>
+    <div class="site-frame">
+      <aside class="site-side" aria-label="Contents">
+        <Nav current={path} />
+      </aside>
+      <div class="site-page">
+        <details class="site-contents">
+          <summary>Contents</summary>
+          <Nav current={path} />
+        </details>
+        <main id="main" class="site-main" data-pagefind-body>
+          <slot />
+        </main>
+        <footer class="site-foot">
+          <span>
+            Basis UI {version} · MIT · Created by <a href="https://noesia.site/">Noësia</a>,{" "}
+            influenced by <a href="https://basisfellowship.org/">The Basis Fellowship</a>
+          </span>
+          <span>Inter, Source Serif 4 and JetBrains Mono under the SIL Open Font License</span>
+        </footer>
+      </div>
+    </div>
+    <script>
+      import "../scripts/copy";
+    </script>
+    <script>
+      // The changelog's Markdown tables are wrapped as TableWrap wraps the pages' tables: a
+      // focusable region named after the heading above it, so the keyboard can scroll a wide one on a phone.
+      for (const table of document.querySelectorAll<HTMLTableElement>(".site-changelog table")) {
+        // The nearest heading before it, climbing out of a list or a quote when none stands beside it.
+        let heading: Element | null = null;
+        for (let node: Element | null = table; node && !heading; node = node.parentElement) {
+          if (node.matches(".site-changelog")) break;
+          let before = node.previousElementSibling;
+          while (before && !/^H[1-6]$/.test(before.tagName)) before = before.previousElementSibling;
+          heading = before;
+        }
+        const region = document.createElement("div");
+        region.className = "site-table-wrap";
+        region.tabIndex = 0;
+        region.setAttribute("role", "region");
+        region.setAttribute("aria-label", heading?.textContent?.trim() || "Table");
+        table.replaceWith(region);
+        region.append(table);
+      }
+    </script>
+  </body>
+</html>
