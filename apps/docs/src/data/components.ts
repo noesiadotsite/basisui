@@ -393,7 +393,7 @@ export const components: ComponentEntry[] = [
     slug: "segmented",
     name: "Segmented",
     group: "Forms",
-    summary: "A choice of two to five as a row of square cells, the chosen one blue.",
+    summary: "A choice of two to five as a row of square cells, the chosen one in ink.",
     documents: ["Segmented"],
     examples: [{ id: "forms:Segments", title: "With words, and with signs" }],
     keyboard: [

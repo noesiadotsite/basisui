@@ -71,6 +71,7 @@ for (const theme of ["light", "dark"] as const) {
       ["fault-ink", "fault-ground"],
       ["ochre", "ochre-ground"],
       ["ink", "accent-ground"],
+      ["paper", "ink"],
     ];
     for (const [fg, bg] of pairs) {
       const ratio = contrast(color[fg][theme], color[bg][theme]);

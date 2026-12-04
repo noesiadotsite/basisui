@@ -95,7 +95,8 @@ export const type = {
   body: { family: "sans", weight: 400, size: 15, lineHeight: 1.5, use: "the interface speaking" },
   "body-strong": { family: "sans", weight: 500, size: 15, lineHeight: 1.5, use: "button words, emphasis" },
   small: { family: "sans", weight: 400, size: 13.5, lineHeight: 1.45, use: "notes, help under a field" },
-  control: { family: "sans", weight: 500, size: 14, lineHeight: 1, use: "words in bars, chips, segmented" },
+  control: { family: "sans", weight: 500, size: 14, lineHeight: 1, use: "words in bars and chips" },
+  choice: { family: "mono", weight: 400, size: 14, lineHeight: 1, use: "words in a segmented choice" },
   prose: { family: "serif", weight: 400, size: 19, lineHeight: 1.5, use: "an author's text, at a 680 px measure" },
   "work-title": {
     family: "serif",

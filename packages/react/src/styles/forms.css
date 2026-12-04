@@ -359,8 +359,8 @@
   block-size: calc(var(--basis-segmented-height) - 2 * var(--basis-stroke));
   margin: 0;
   padding-block: 0;
-  padding-inline: var(--basis-space-12);
-  font: var(--basis-type-control);
+  padding-inline: var(--basis-space-24);
+  font: var(--basis-type-choice);
   white-space: nowrap;
   color: var(--basis-color-ink);
   background-color: transparent;
@@ -374,14 +374,19 @@
 .basis-segmented-cell:first-child {
   border-inline-start: 0;
 }
+/* The bar's cells keep their 12 px, so a switch fits a top bar. */
+.basis-segmented[data-size="bar"] .basis-segmented-cell {
+  padding-inline: var(--basis-space-12);
+}
 @media (hover: hover) {
   .basis-segmented-cell:hover:not([aria-checked="true"]):not(:disabled) {
     background-color: var(--basis-color-hover);
   }
 }
+/* The chosen cell is ink: a choice is a state, and blue stays for what you can do. */
 .basis-segmented-cell[aria-checked="true"] {
-  color: var(--basis-color-on-accent);
-  background-color: var(--basis-color-accent);
+  color: var(--basis-color-paper);
+  background-color: var(--basis-color-ink);
 }
 .basis-segmented-cell:focus-visible {
   z-index: 1;
